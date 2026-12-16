@@ -30,6 +30,43 @@ Run tests.
 ./pre-inst-env python3 -m pytest
 ```
 
+# Make a release
+## Bump version
+Bump `project.version` in `pyproject.toml`.
+## Tag a release
+Tag a release `vx.x.x` putting news into the tag message.
+```
+git tag -as vx.x.x -em 'domagi x.x.x'
+```
+## Create a release tarball and test it
+Create a release tarball.
+```
+guix build -L .guix -f .guix/domagi-distribution.scm
+```
+Test it using Guix.
+```
+guix build --with-source=domagi=$(guix build -L .guix -f .guix/domagi-distribution.scm)/domagi-x.x.x.tar.gz -f .guix/domagi-package.scm
+```
+Test it on a non-Guix machine using pip.
+```
+mkdir domagi && cd domagi && python3 -m venv .venv && source .venv/bin/activate
+pip install domagi-x.x.x.tar.gz
+```
+## Publish release tarball
+Publish release tarball on PyPI.
+```
+twine upload $(guix build -L .guix -f .guix/domagi-distribution.scm)/domagi-x.x.x.tar.gz
+```
+Verify that the release works in a virtual environment following the instructions in the README.
+## Push git tags
+```
+git push --tags
+```
+## Publicize
+Publicize on the domagi@systemreboot.net mailing list.
+
+A mail template is available in `release-email.py`. If you have your default mail client configured correctly, you can simply run `./release-email.py` to open your mail client with the announcement e-mail filled in.
+
 # Build the website
 
 Build the website using Guix.
