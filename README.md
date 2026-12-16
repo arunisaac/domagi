@@ -33,7 +33,9 @@ cd domagi
 python3 -m venv .venv
 source .venv/bin/activate
 ```
-Ensure that your system has [cmake](https://cmake.org/), [DuckDB](https://duckdb.org/) and the [verstable.h](https://github.com/JacksonAllan/Verstable/) header-only library installed. Then, install the development version of domagi using pip.
+Ensure that your system has [cmake](https://cmake.org/), [DuckDB](https://duckdb.org/) and the [verstable.h](https://github.com/JacksonAllan/Verstable/) header-only library installed. verstable.h is optional and is also provided as a meson subproject along with domagi.
+
+Then, install the development version of domagi using pip.
 ```
 pip install git+https://git.systemreboot.net/domagi/
 ```
