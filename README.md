@@ -2,7 +2,24 @@
 
 domagi is a DuckDB-powered clone of [odgi](https://odgi.readthedocs.io), the pangenome manipulation tool.
 
-# Installation
+# Installation of latest release version
+## Using pip
+In a new directory, create a python virtual environment and activate it.
+```
+mkdir domagi
+cd domagi
+python3 -m venv .venv
+source .venv/bin/activate
+```
+Ensure that your system has [cmake](https://cmake.org/), [DuckDB](https://duckdb.org/) and the [verstable.h](https://github.com/JacksonAllan/Verstable/) header-only library installed. verstable.h is optional and is also provided as a meson subproject along with domagi.
+
+Then, install the development version of domagi using pip.
+```
+pip install domagi
+```
+You can now run any domagi command in this virtual environment.
+
+# Installation of development version
 ## Using Guix
 You can download the latest development version of domagi using Guix. Put the following into a file `channels.scm`.
 ```scheme
