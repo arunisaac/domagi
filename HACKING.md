@@ -65,7 +65,7 @@ git push --tags
 ## Publicize
 Publicize on the domagi@systemreboot.net mailing list.
 
-A mail template is available in `release-email.py`. If you have your default mail client configured correctly, you can simply run `./release-email.py` to open your mail client with the announcement e-mail filled in.
+A mail template is available in `maintainers/release-email.py`. If you have your default mail client configured correctly, you can simply run `./maintainers/release-email.py` to open your mail client with the announcement e-mail filled in.
 
 # Build the website
 
