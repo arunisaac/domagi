@@ -1,5 +1,5 @@
 (use-modules ((gnu packages docbook) #:select (docbook-xml docbook-xsltng))
-             ((gnu packages python-xyz) #:select (python-twine))
+             ((gnu packages python-xyz) #:select (python-dulwich python-twine))
              ((gnu packages task-management) #:select (git-bug))
              ((gnu packages xml) #:select (python-lxml))
              ((domagi-package) #:select (domagi))
@@ -18,6 +18,7 @@ with PACKAGES and all packages in ONTO-MANIFEST."
                 docbook-xsltng
                 git-bug
                 odgi
+                python-dulwich
                 python-lxml
                 python-twine
                 (package->development-manifest domagi))
