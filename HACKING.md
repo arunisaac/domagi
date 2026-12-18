@@ -58,6 +58,16 @@ Publish release tarball on PyPI.
 twine upload $(guix build -L .guix -f .guix/domagi-distribution.scm)/domagi-x.x.x.tar.gz
 ```
 Verify that the release works in a virtual environment following the instructions in the README.
+## Build and publish Singularity image and AppImage
+Build Singularity image and AppImage.
+```
+guix pack -f squashfs --with-source=domagi=domagi-x.x.x.tar.gz bash --file=.guix/domagi-package.scm
+guix pack -f appimage --with-source=domagi=domagi-x.x.x.tar.gz --entry-point=bin/domagi --relocatable --file=.guix/domagi-package.scm
+```
+Publish these as assets attached to a GitHub release.
+```
+GITHUB_TOKEN=<token> ./maintainers/github-release.py domagi-x.x.x.tar.gz $(guix pack -f squashfs --with-source=domagi=domagi-x.x.x.tar.gz bash --file=.guix/domagi-package.scm) $(guix pack -f appimage --with-source=domagi=domagi-x.x.x.tar.gz --entry-point=bin/domagi --relocatable --file=.guix/domagi-package.scm)
+```
 ## Push git tags
 ```
 git push --tags
