@@ -37,6 +37,17 @@
         (copy-file #$(file-append (package-source domagi)
                                   "/README.md")
                    "README.md")
+        (substitute* "README.md"
+          (("^# Contributing")
+           "# Download
+
+Download release tarballs.
+
+- 2026-12-16 [domagi-0.1.0.tar.gz](releases/domagi-0.1.0.tar.gz) [GPG Signature](releases/domagi-0.1.0.tar.gz.asc)
+
+Download [public signing key](https://systemreboot.net/about/arunisaac.pub).
+
+# Contributing"))
         (invoke #$(file-append pandoc "/bin/pandoc")
                 "--standalone"
                 "--metadata" "title=domagi"
@@ -108,6 +119,8 @@
                  ,(computed-file "domagi-website-home-page.html"
                                  domagi-website-home-page-gexp))
                 ("style.css" ,(local-file "../website/style.css"))
+                ("releases" ,(local-file "../website/releases"
+                                         #:recursive? #t))
                 ("manual"
                  ,(computed-file "domagi-web-manual-en"
                                  domagi-web-manual-en-gexp))
