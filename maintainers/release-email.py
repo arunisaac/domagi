@@ -21,10 +21,11 @@
 import subprocess
 import urllib.parse
 
-tags = [line
-        for line in subprocess.run(["git", "tag"], capture_output=True).stdout.decode("us-ascii").split("\n")
-        if line.startswith("v")]
-version = tags[-1].removeprefix("v")
+from dulwich import porcelain
+
+tag = [tag for tag in porcelain.tag_list(".")
+       if tag.startswith(b"v")][-1]
+version = tag.decode("us-ascii").removeprefix("v")
 body = f"""
 Hi all,
 
