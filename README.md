@@ -33,6 +33,14 @@ Or, run it using apptainer.
 apptainer exec domagi-0.1.0.squashfs domagi ...
 ```
 
+## Using AppImage
+Download the AppImage, grant it execution permissions and run it like any other executable.
+```
+wget https://github.com/arunisaac/domagi/releases/download/v0.1.0/domagi-0.1.0.AppImage
+chmod +x domagi-0.1.0.AppImage
+./domagi-0.1.0.AppImage --help
+```
+
 # Installation of development version
 ## Using Guix
 You can download the latest development version of domagi using Guix. Put the following into a file `channels.scm`.

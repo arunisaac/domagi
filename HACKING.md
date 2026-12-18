@@ -35,6 +35,7 @@ Run tests.
 Bump
 - `project.version` in `pyproject.toml`
 - version in `README.md` Singularity image usage instructions
+- version in `README.md` AppImage usage instructions
 ## Tag a release
 Tag a release `vx.x.x` putting news into the tag message.
 ```
