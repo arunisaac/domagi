@@ -19,6 +19,20 @@ pip install domagi
 ```
 You can now run any domagi command in this virtual environment.
 
+## Using Singularity/Apptainer
+Download the Singularity image.
+```
+wget https://github.com/arunisaac/domagi/releases/download/v0.1.0/domagi-0.1.0.squashfs
+```
+Run it using singularity.
+```
+singularity exec domagi-0.1.0.squashfs domagi ...
+```
+Or, run it using apptainer.
+```
+apptainer exec domagi-0.1.0.squashfs domagi ...
+```
+
 # Installation of development version
 ## Using Guix
 You can download the latest development version of domagi using Guix. Put the following into a file `channels.scm`.
